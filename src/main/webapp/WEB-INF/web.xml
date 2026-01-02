@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+	version="5.0">
+
+	<filter>
+		<filter-name>F3</filter-name>
+		<filter-class>Header</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>F3</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+
+
+	<filter>
+		<filter-name>Filter1</filter-name>
+		<filter-class>LoggingFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>Filter1</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+
+
+	<filter>
+		<filter-name>Filter2</filter-name>
+		<filter-class>AuthFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>Filter2</filter-name>
+		<url-pattern>/MyTicketsServlet</url-pattern>
+	</filter-mapping> 
+<!--  
+	<filter>
+		<filter-name>csrffilter</filter-name>
+		<filter-class>csrfFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>csrffilter</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+	
+
+
+	<filter>
+		<filter-name>csrfval</filter-name>
+		<filter-class>csrfValFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>csrfval</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping> 
+	-->
+	
+	<welcome-file-list>
+		<welcome-file>Home.jsp</welcome-file>
+	</welcome-file-list>
+	
+	<servlet>
+    <servlet-name>UploadTicketsServlet</servlet-name>
+    <servlet-class>UploadTicketsServlet</servlet-class>
+    <multipart-config>
+        <max-file-size>1048576</max-file-size> 
+        <max-request-size>1048576</max-request-size>
+    </multipart-config>
+</servlet>
+	
+
+</web-app>
+
+
+
+
+
+
+
+
+
+
+
+

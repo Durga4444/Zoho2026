@@ -1,0 +1,10 @@
+<!ELEMENT note (to,from,heading,body)>
+<!ELEMENT to (#PCDATA)>
+<!ELEMENT from (#PCDATA)>
+<!ELEMENT heading (#PCDATA)>
+<!ELEMENT body (#PCDATA)>
+<!ENTITY author "John Doe">
+ 
+ 
+ <!-- <!ENTITY secret SYSTEM "file:/home/eshwari-nts0191/eclipse-workspace/.metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/task/WEB-INF/students.xml">
+-->

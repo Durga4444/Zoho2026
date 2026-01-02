@@ -1,0 +1,9 @@
+<student>
+  <name>John</name>
+  <age>21</age>
+</student> 
+<!--  
+<!ELEMENT student (name, age)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT age (#PCDATA)>
+<!ENTITY xxe1 SYSTEM "file:///etc/passwd"> -->

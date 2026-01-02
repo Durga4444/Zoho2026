@@ -1,0 +1,46 @@
+| **Vulnerability**                           | **Interview one-liner (what it is)**                                                | **Prevention techniques (short bullets)**                                                                                       |
+| ------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **XSS (Cross-Site Scripting)**              | XSS happens when untrusted input is executed as JavaScript in the victim’s browser. | • Output encoding (HTML/JS)<br>• Use CSP (Content Security Policy)<br>• Validate & sanitize input<br>• Avoid `innerHTML`        |
+| **CSRF (Cross-Site Request Forgery)**       | CSRF tricks an authenticated user into performing unwanted actions.                 | • CSRF tokens<br>• SameSite cookies<br>• Check Origin/Referer<br>• Use POST for state changes                                   |
+| **SSRF (Server-Side Request Forgery)**      | SSRF lets attackers force the server to make internal or external requests.         | • Allow-list URLs/domains<br>• Block internal IPs<br>• Disable unused protocols<br>• Use network isolation                      |
+| **XXE (XML External Entity)**               | XXE occurs when XML parsers process external entities leading to file read or SSRF. | • Disable DTDs<br>• Disable external entities<br>• Use secure XML parser config<br>• Prefer JSON                                |
+| **SQL Injection (SQLi)**                    | SQLi happens when user input alters database queries.                               | • PreparedStatements<br>• Parameterized queries<br>• Least-privilege DB user<br>• Input validation                              |
+| **Broken Access Control**                   | Users can access data or actions beyond their permissions.                          | • Server-side authorization checks<br>• Deny by default<br>• Role-based access control<br>• Secure object references            |
+| **Path Traversal**                          | Path traversal allows access to files outside intended directories.                 | • Canonicalize paths<br>• Allow-list filenames<br>• Avoid user-controlled paths<br>• Use sandbox directories                 |
+| **LFI (Local File Inclusion)**              | LFI allows attackers to include local server files.                                 | • No dynamic includes from user input<br>• Path allow-listing<br>• Disable `include` on user input<br>• Proper file permissions |
+| **IDOR (Insecure Direct Object Reference)** | IDOR happens when users access objects using predictable IDs without authorization. | • Object-level authorization<br>• Use indirect references<br>• Validate ownership on server<br>• Don’t trust client IDs         |
+
+
+
+
+| **Layer / Category**               | **Prevention Method**                    | **How it Prevents DoS**                                                   |
+| ---------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------- |
+| **Network Layer (L3/L4)**          | Rate limiting (IP-based)                 | Limits requests per IP to stop flooding                                   |
+|                                    | SYN cookies                              | Prevents TCP SYN flood by not allocating memory until handshake completes |
+|                                    | Connection timeouts                      | Frees resources held by slow or half-open connections                     |
+|                                    | Firewall rules                           | Blocks malicious IPs, ports, protocols                                    |
+|                                    | ACLs (Access Control Lists)              | Allows only trusted IP ranges                                             |
+|                                    | Anycast routing                          | Distributes traffic across multiple data centers                          |
+|                                    | Blackholing / Sinkholing                 | Drops malicious traffic before it reaches the server                      |
+|                                    | ISP-level DDoS filtering                 | Large-scale attack mitigation upstream                                    |
+| **Transport Layer**                | TCP backlog tuning                       | Prevents queue exhaustion                                                 |
+|                                    | RST rate limiting                        | Prevents reset flood abuse                                                |
+| **Application Layer (L7)**         | Request rate limiting (per user/session) | Stops HTTP floods                                                         |
+|                                    | CAPTCHA                                  | Blocks bot traffic                                                        |
+|                                    | Authentication before heavy operations   | Prevents unauthenticated abuse                                            |
+|                                    | Payload size limits                      | Stops large-body attacks                                                  |
+|                                    | Timeout on slow requests (Slowloris)     | Closes slow connections                                                   |
+|                                    | Input validation                         | Prevents resource-exhausting payloads                                     |
+|                                    | HTTP method restrictions                 | Disables unused methods (PUT, DELETE)                                     |
+| **Server / OS Level**              | Process & thread limits                  | Prevents resource exhaustion                                              |
+|                                    | ulimit / cgroups                         | Limits CPU, memory, file handles                                          |
+|                                    | Kernel hardening                         | Prevents low-level exploitation                                           |
+|                                    | Logging throttling                       | Prevents disk exhaustion                                                  |
+| **Infrastructure**                 | Load balancers                           | Distributes traffic load                                                  |
+|                                    | Auto-scaling                             | Handles traffic spikes gracefully                                         |
+|                                    | CDN (Cloudflare, Akamai)                 | Absorbs and filters attack traffic                                        |
+|                                    | Reverse proxies                          | Shields origin server                                                     |
+|                                    | WAF (Web Application Firewall)           | Detects and blocks malicious patterns                                     |
+| **Protocol-Specific**              | DNS rate limiting                        | Prevents DNS amplification attacks                                        |
+|                                    | NTP/UDP filtering                        | Blocks reflection attacks                                                 |
+|                                    | ICMP throttling                          | Prevents ping floods                                                      |
